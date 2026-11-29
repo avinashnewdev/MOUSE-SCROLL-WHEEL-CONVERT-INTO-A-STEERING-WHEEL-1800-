@@ -1,203 +1,381 @@
-# Mouse Scroll Wheel to 1800° Steering Wheel
+# DualMouse-Controller-Toolkit 🖱️🚛🎮
 
-Turn a **second mouse** into a virtual steering wheel for PC games.
+### Transform Your Secondary Mouse into a 1800° Analog Steering Wheel & Virtual Joystick
 
-This project uses the second mouse's scroll wheel to control steering. Your main mouse can still be used normally.
+Turn your secondary mouse into a smooth, customizable analog steering controller for **Euro Truck Simulator 2 (ETS 2), GTA V, and compatible PC games**.
 
-It is made with **AutoHotkey v2, AutoHotInterception, the Interception driver, and vJoy**.
+Built with **AutoHotkey v2, AutoHotInterception (AHI), Interception Driver, and vJoy** for Windows 11.
 
-## What Can It Do?
+Your primary mouse continues working normally while your secondary mouse acts as a virtual steering wheel.
 
-- Use a second mouse as a steering controller.
-- Get up to 1800° of steering range with the default settings.
-- Move the virtual steering axis smoothly.
-- Use the second mouse's left, right, and middle buttons as controller buttons.
-- Keep using your main mouse normally.
-- Change steering sensitivity and response in the script.
+---
 
-## How the Controls Work
+## ✨ Features
 
-| Second Mouse | Virtual Controller |
+- 🚛 **1800° Steering Rotation** – Five complete steering turns.
+- 🎮 **Virtual Joystick** – vJoy-based game controller.
+- 🖱️ **Independent Mouse Detection** – Control only your secondary mouse.
+- 🌊 **Smooth Analog Steering** – Interpolation to reduce scroll jitter.
+- 🎯 **Smart Center Deadzone Boost** – Improved steering response near the center.
+- 🔘 **Three Joystick Buttons** – Left, right, and middle mouse clicks.
+- ⚙️ **Customizable Steering Range** – Adjust rotation and sensitivity.
+- 🖥️ **Windows 11 Support**.
+
+---
+
+## 🎮 Controller Mapping
+
+| Secondary Mouse Input | Virtual Controller Output |
 |---|---|
-| Scroll wheel up/down | Steering (X Axis) |
-| Left button | Button 1 |
-| Right button | Button 2 |
-| Middle button | Button 3 |
+| Scroll Wheel Up/Down | Analog X-Axis Steering |
+| Left Click | Joystick Button 1 |
+| Right Click | Joystick Button 2 |
+| Middle Click | Joystick Button 3 |
 
-## Project Files
+### Steering Specifications
 
-The main files are inside `DualMouse-Controller-Toolkit/AHK v2/`.
-
-| File or Folder | What It Does |
+| Parameter | Default Value |
 |---|---|
-| `MyMouse2_Slider.ahk` | Main steering script |
-| `Monitor.ahk` | Shows connected mouse and keyboard IDs |
-| `Lib/` | AutoHotInterception files and required libraries |
-| `test.ahk` | Example script for testing AutoHotInterception |
+| Maximum Steering Rotation | 1800° |
+| Full Steering Turns | 5 |
+| Analog Axis | X-Axis |
+| Axis Range | 0–32767 |
+| Step Size | 273 |
+| Center Step | 450 |
+| Smooth Interpolation | 0.15 |
 
-## What You Need
+---
 
-Before using this project, install:
+## 📁 Repository Structure
 
-1. **Windows 10 or Windows 11**
-2. [AutoHotkey v2](https://www.autohotkey.com/)
-3. [Interception Driver](https://github.com/oblitum/Interception)
-4. [vJoy](https://github.com/shauleiz/vJoy)
+```text
+DualMouse-Controller-Toolkit/
+│
+├── AHK v2/
+│   ├── Lib/
+│   │   ├── AutoHotInterception.ahk
+│   │   ├── AutoHotInterception.dll
+│   │   ├── x86/
+│   │   └── x64/
+│   │
+│   ├── Monitor.ahk
+│   └── MyMouse2_Slider.ahk
+│
+├── README.md
+└── LICENSE
+```
 
-The AutoHotInterception files are included in the project. See the [AutoHotInterception project](https://github.com/evilC/AutoHotInterception) for information and support.
+| File | Description |
+|---|---|
+| `Monitor.ahk` | Detect secondary mouse VID/PID |
+| `MyMouse2_Slider.ahk` | Main 1800° steering controller |
+| `AutoHotInterception.ahk` | Mouse interception library |
+| `AutoHotInterception.dll` | AHI DLL dependency |
+| `x86 / x64` | Interception architecture libraries |
 
-## Installation
+---
 
-### 1. Download the Project
+## 📦 Requirements
 
-- [Download the project ZIP](https://github.com/avinashnewdev/MOUSE-SCROLL-WHEEL-CONVERT-INTO-A-STEERING-WHEEL-1800-/archive/refs/heads/main.zip)
-- Extract the ZIP file.
-- Open the `DualMouse-Controller-Toolkit/AHK v2` folder.
+Install the following software before starting.
 
-### 2. Install the Interception Driver
+| Software | Purpose | Download |
+|---|---|---|
+| AutoHotkey v2 | Script execution | [Official Website](https://www.autohotkey.com/) |
+| Interception Driver | Hardware input detection | [GitHub](https://github.com/oblitum/Interception) |
+| AutoHotInterception | Secondary mouse control | [GitHub](https://github.com/evilC/AutoHotInterception) |
+| vJoy | Virtual joystick | [GitHub](https://github.com/shauleiz/vJoy) |
 
-1. Download and extract the Interception Driver.
+**Operating System:** Windows 11
+
+---
+
+# 🛠️ Installation Guide
+
+## Step 1 – Install Interception Driver
+
+1. Download and extract Interception.
 2. Open Command Prompt as Administrator.
-3. Go to the driver's command-line installer folder.
-4. Run the install command:
+3. Navigate to the command-line installer directory.
+4. Execute:
 
 ```cmd
 install-interception.exe /install
 ```
 
-5. Restart your computer.
+5. Restart your PC.
 
-Only install drivers from sources you trust. Interception works at the input-driver level and can affect mouse and keyboard input.
+Restarting is required for the driver to load.
 
-### 3. Set Up vJoy
+## Step 2 – Install AutoHotInterception
 
-1. Install vJoy.
-2. Open **Configure vJoy**.
-3. Enable **Device 1**.
-4. Enable the **X Axis** and at least 3 buttons.
-5. Apply the settings.
+1. Download the latest AutoHotInterception release.
+2. Extract the archive.
+3. Copy the `AHK v2` folder into your project workspace.
+4. Copy `AutoHotInterception.dll` into:
 
-The script uses the X Axis for steering and Buttons 1–3 for mouse clicks.
+```text
+AHK v2/Lib/
+```
 
-### 4. Find Your Second Mouse ID
+5. Copy the required `x86` and `x64` libraries into:
 
-1. Open `Monitor.ahk` from the project folder.
-2. Find the **Mice** section.
-3. Select a mouse in the list.
-4. Move or click the mouse you want to use as the steering wheel.
-5. Note its VID and PID values.
+```text
+AHK v2/Lib/x86/
+AHK v2/Lib/x64/
+```
 
-### 5. Set Your Mouse ID in the Main Script
+6. Place `MyMouse2_Slider.ahk` and `Monitor.ahk` inside the `AHK v2` folder.
 
-Open `MyMouse2_Slider.ahk` in a text editor.
+Make sure all dependencies are in their correct locations.
 
-Find this line:
+## Step 3 – Identify Your Secondary Mouse
+
+1. Run `Monitor.ahk`.
+2. Locate the Mice section.
+3. Select the mouse checkboxes one by one.
+4. Click or move your secondary mouse.
+5. Identify its VID and PID.
+
+Example:
 
 ```autohotkey
 mouse2Id := AHI.GetMouseId(0x1EA7, 0x0064)
 ```
 
-Replace the example VID and PID with the values for your second mouse.
+Replace the example VID/PID with your actual secondary mouse identifiers.
 
-Save the file.
+**Important:** Do not use the example identifiers without checking your hardware.
 
-### 6. Start the Steering Controller
+## Step 4 – Configure vJoy
 
-1. Make sure vJoy Device 1 is enabled.
-2. Run `MyMouse2_Slider.ahk`.
-3. If required, right-click it and choose **Run as administrator**.
-4. Use the second mouse's scroll wheel to steer.
+1. Install vJoy.
+2. Open Configure vJoy.
+3. Select Device 1.
+4. Configure:
 
-Run only one copy of the steering script at a time.
+| Setting | Value |
+|---|---|
+| X Axis | Enabled |
+| Y Axis | Enabled |
+| Z Axis | Enabled |
+| Slider | Enabled |
+| Buttons | 8 or higher |
+| POVs | 0 |
+| Force Feedback | Disabled |
+| Enable vJoy | Enabled |
 
-## Test It Before Opening a Game
+5. Click Apply.
 
-1. Press `Windows + R`.
-2. Type `joy.cpl` and press Enter.
-3. Select the vJoy device and open **Properties**.
-4. Move the second mouse's scroll wheel.
-5. Check whether the X Axis moves.
-6. Test the left, right, and middle mouse buttons.
+## Step 5 – Run the Controller
 
-If the controls work here, vJoy is receiving the input.
+Run:
 
-## Change Steering Settings
-
-Open `MyMouse2_Slider.ahk` and find these settings near the top:
-
-```autohotkey
-stepSize    := 273
-centerStep  := 450
-smoothSpeed := 0.15
-resetVal    := 16384
+```text
+MyMouse2_Slider.ahk
 ```
 
-| Setting | Meaning |
-|---|---|
-| `stepSize` | Normal steering movement |
-| `centerStep` | Extra movement near the centre |
-| `smoothSpeed` | How quickly steering follows the target |
-| `resetVal` | Centre position of the steering axis |
+Right-click the script and select **Run as administrator**.
 
-The script is set up for a 1800° steering range by default. Changing these values can change the steering feel and range. Make small changes and test with `joy.cpl`.
-
-## Use It in Games
-
-### Euro Truck Simulator 2 (ETS2)
-
-1. Open **Options → Controls**.
-2. Select the vJoy device.
-3. Set the steering axis to **Joy X Axis**.
-4. Move the second mouse scroll wheel when the game asks you to bind the steering axis.
-5. Adjust the in-game steering settings to your liking.
-
-Game menus and controller options can change between versions. The game must support the vJoy controller for this setup to work.
-
-### Other PC Games
-
-The controller may also work in other games that support virtual joystick devices. Game compatibility is not guaranteed.
-
-**Note:** Some online games use anti-cheat software that may block input drivers or automation tools. Check the game's rules before using this project online.
-
-## Troubleshooting
-
-**The script does not start**
-- Install AutoHotkey v2, not AutoHotkey v1.
-- Check that the files inside `Lib` are present.
-- Make sure the vJoy installation is working.
-
-**The second mouse does not respond**
-- Open `Monitor.ahk` and check the correct VID/PID.
-- Update the VID/PID line in `MyMouse2_Slider.ahk`.
-- Check that the Interception Driver is installed and the PC has been restarted.
-
-**The vJoy axis does not move**
-- Make sure vJoy Device 1 is enabled.
-- Check the X Axis setting in Configure vJoy.
-- Test again using `joy.cpl`.
-
-**The steering is not smooth**
-- Try small changes to `smoothSpeed`.
-- Test each change in `joy.cpl`.
-
-## Important Notes
-
-- This project is for Windows.
-- It needs the required drivers and software to work.
-- It does not include a ready-made EXE installer. Run the `.ahk` script with AutoHotkey v2.
-- Always test the controls before using them in a game.
-- Use third-party drivers carefully and keep a way to restore normal mouse and keyboard input.
-
-## Author
-
-Created by [avinashnewdev](https://github.com/avinashnewdev).
-
-## Download
-
-[**Download the latest source ZIP**](https://github.com/avinashnewdev/MOUSE-SCROLL-WHEEL-CONVERT-INTO-A-STEERING-WHEEL-1800-/archive/refs/heads/main.zip)
-
-[View this project on GitHub](https://github.com/avinashnewdev/MOUSE-SCROLL-WHEEL-CONVERT-INTO-A-STEERING-WHEEL-1800-)
+Only one instance of the controller should run at a time.
 
 ---
 
-If this project is useful, please give it a ⭐ on GitHub.
+# 🧪 Testing Guide
+
+## Test Virtual Joystick
+
+1. Press `Win + R`.
+2. Enter:
+
+```cmd
+joy.cpl
+```
+
+3. Select your vJoy Device.
+4. Open Properties.
+5. Move the secondary mouse scroll wheel.
+6. Verify the X-Axis movement.
+7. Test Buttons 1, 2, and 3.
+
+If the axis and buttons respond correctly, the virtual controller is receiving input.
+
+---
+
+# 🚛 Game Configuration
+
+## Euro Truck Simulator 2 (ETS 2)
+
+1. Open ETS 2.
+2. Navigate to:
+
+```text
+Options → Controls
+```
+
+3. Select Keyboard + vJoy Device.
+4. Set Controller Subtype to Wheel.
+
+Recommended settings:
+
+| Setting | Value |
+|---|---|
+| Steering Sensitivity | 100% |
+| Steering Non-linearity | 0% |
+| Steering Axis | Joy X-Axis |
+| Steering Mode | Centered |
+| Deadzone | 0% |
+
+Bind the steering axis by moving your secondary mouse scroll wheel.
+
+### Configure 1800° Steering Animation
+
+For supported game versions:
+
+```text
+Options → Gameplay → Steering Animation Range → 1800°
+```
+
+**Version Note:** ETS 2 v1.37 may visually display only 900° cabin steering animation even when the steering input supports a larger rotation range.
+
+## GTA V
+
+The virtual joystick can be used with compatible controller configurations.
+
+**Anti-Cheat Warning:** Third-party input drivers and automation tools may be blocked or flagged by anti-cheat systems. Use caution in online multiplayer environments. This project is intended primarily for offline gaming and personal use.
+
+---
+
+# ⚙️ Steering Degree Customization
+
+Open:
+
+```text
+MyMouse2_Slider.ahk
+```
+
+Find the steering parameters near the beginning of the script.
+
+### Steering Rotation Table
+
+| Steering Range | Full Turns | Step Size |
+|---|---:|---:|
+| 900° | 2.5 | 546 |
+| 1080° | 3 | 455 |
+| 1440° | 4 | 341 |
+| 1800° | 5 | 273 |
+
+### Default Configuration
+
+```autohotkey
+stepSize := 273
+smoothSpeed := 0.15
+centerStep := 450
+```
+
+### Parameter Explanation
+
+- `stepSize`: Controls the steering rotation range.
+- `smoothSpeed`: Controls analog interpolation and response.
+- `centerStep`: Controls the additional boost near the steering center.
+
+**Recommendation:** Start with the default configuration and adjust gradually.
+
+---
+
+# 🔧 Troubleshooting
+
+### 1. Could Not Close the Previous Instance
+
+The previous script may still be running with Administrator privileges.
+
+**Solution:**
+
+1. Find the green AutoHotkey icon in the System Tray.
+2. Right-click it.
+3. Select Exit.
+4. Restart the controller.
+
+### 2. Could Not Get Mouse with VID/PID
+
+Your mouse may have only one hardware instance.
+
+Try:
+
+```autohotkey
+mouse2Id := AHI.GetMouseId(VID, PID)
+```
+
+Instead of:
+
+```autohotkey
+mouse2Id := AHI.GetMouseId(VID, PID, 2)
+```
+
+Use the correct VID/PID detected by Monitor.ahk.
+
+### 3. Script Closes Immediately
+
+Check that the script contains:
+
+```autohotkey
+Persistent()
+```
+
+Also verify that AutoHotkey v2 and all AHI dependencies are installed.
+
+### 4. Steering Works in joy.cpl but Not in ETS 2
+
+- Check that vJoy is enabled.
+- Verify the correct controller is selected in ETS 2.
+- Rebind the X-Axis.
+- Run the script as Administrator.
+- Check game controller compatibility.
+
+### 5. Steering Is Not Smooth
+
+Check:
+
+```autohotkey
+smoothSpeed := 0.15
+centerStep := 450
+```
+
+Adjust the values gradually and test again using `joy.cpl`.
+
+---
+
+# 🔒 Security & Compatibility
+
+- Designed for Windows 11.
+- Requires AutoHotkey v2.
+- Requires Interception Driver.
+- Requires AutoHotInterception.
+- Requires vJoy.
+- Administrator privileges may be necessary.
+- Third-party input drivers can affect system input behavior.
+- Test the controller before using it in games.
+
+**Disclaimer:** This is an independent community project and is not affiliated with AutoHotkey, AutoHotInterception, Interception, vJoy, SCS Software, or Rockstar Games.
+
+---
+
+# 👨‍💻 Author
+
+**Created by [avinashnewdev](https://github.com/avinashnewdev)**
+
+GitHub Profile: https://github.com/avinashnewdev
+
+Repository: **DualMouse-Controller-Toolkit**
+
+---
+
+## 📜 License
+
+See the [LICENSE](LICENSE) file for licensing terms.
+
+---
+
+⭐ If you find this project useful, consider giving it a Star!
+
+**One Mouse. 1800°. Complete Steering Control.**
